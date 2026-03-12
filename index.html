@@ -1,0 +1,1208 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sistema de Invitaciones Diplomáticas · Asia & África</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+/* ── TOKENS ───────────────────────────────────── */
+:root {
+  --navy:    #0d1b2a;
+  --navy2:   #162032;
+  --gold:    #c9a84c;
+  --gold2:   #e8c97a;
+  --gold3:   #f5e4b0;
+  --cream:   #faf7f0;
+  --mist:    #eae5d8;
+  --slate:   #8a8fa8;
+  --white:   #ffffff;
+  --asia:    #2a6496;
+  --africa:  #8b4513;
+  --green:   #2d6a4f;
+  --red:     #b33a3a;
+  --r:       6px;
+  --shadow:  0 4px 24px rgba(13,27,42,0.12);
+  --shadow2: 0 12px 48px rgba(13,27,42,0.2);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Jost', sans-serif;
+  background: var(--navy);
+  color: var(--navy);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* ── BACKGROUND TEXTURE ─────────────────────── */
+body::before {
+  content: '';
+  position: fixed; inset: 0;
+  background:
+    radial-gradient(ellipse 80% 60% at 10% 0%, rgba(201,168,76,0.06) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 80% at 90% 100%, rgba(42,100,150,0.08) 0%, transparent 60%);
+  pointer-events: none; z-index: 0;
+}
+
+/* ── HEADER ─────────────────────────────────── */
+header {
+  background: linear-gradient(135deg, var(--navy) 0%, var(--navy2) 100%);
+  border-bottom: 1px solid rgba(201,168,76,0.25);
+  padding: 0 40px;
+  position: sticky; top: 0; z-index: 100;
+  display: flex; align-items: center; gap: 24px;
+  height: 64px;
+}
+
+.logo {
+  display: flex; align-items: center; gap: 14px;
+}
+
+.logo-emblem {
+  width: 36px; height: 36px;
+  border: 2px solid var(--gold);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 16px; color: var(--gold);
+  flex-shrink: 0;
+}
+
+.logo-text h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: 15px; font-weight: 600;
+  color: var(--gold2);
+  letter-spacing: 0.5px;
+  line-height: 1.1;
+}
+
+.logo-text p {
+  font-size: 10px; color: rgba(201,168,76,0.5);
+  letter-spacing: 2px; text-transform: uppercase;
+}
+
+.header-divider { width: 1px; height: 32px; background: rgba(201,168,76,0.2); }
+
+.tabs {
+  display: flex; gap: 4px; flex: 1;
+}
+
+.tab {
+  padding: 8px 18px;
+  font-family: 'Jost', sans-serif;
+  font-size: 12px; font-weight: 500;
+  letter-spacing: 0.8px; text-transform: uppercase;
+  color: rgba(201,168,76,0.5);
+  cursor: pointer; border-radius: var(--r);
+  transition: all 0.2s; border: none; background: none;
+}
+
+.tab:hover { color: var(--gold2); background: rgba(201,168,76,0.08); }
+.tab.active { color: var(--navy); background: var(--gold); font-weight: 600; }
+
+.header-counter {
+  margin-left: auto;
+  background: rgba(201,168,76,0.12);
+  border: 1px solid rgba(201,168,76,0.3);
+  border-radius: 20px;
+  padding: 6px 14px;
+  font-size: 12px; color: var(--gold2);
+  display: flex; align-items: center; gap: 8px;
+  white-space: nowrap;
+}
+
+.counter-dot {
+  width: 7px; height: 7px;
+  border-radius: 50%;
+  background: var(--gold);
+  box-shadow: 0 0 6px var(--gold);
+  animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.4} }
+
+/* ── LAYOUT ─────────────────────────────────── */
+.app {
+  display: grid;
+  grid-template-columns: 340px 1fr;
+  min-height: calc(100vh - 64px);
+  position: relative; z-index: 1;
+}
+
+/* ── SIDEBAR ─────────────────────────────────── */
+.sidebar {
+  background: var(--cream);
+  border-right: 1px solid var(--mist);
+  display: flex; flex-direction: column;
+  overflow: hidden;
+}
+
+.sidebar-head {
+  padding: 20px 20px 14px;
+  border-bottom: 1px solid var(--mist);
+  background: var(--white);
+}
+
+.sidebar-head h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 17px; font-weight: 600;
+  color: var(--navy); margin-bottom: 12px;
+}
+
+.search-wrap {
+  position: relative;
+}
+
+.search-wrap input {
+  width: 100%; padding: 9px 14px 9px 36px;
+  border: 1.5px solid var(--mist);
+  border-radius: 20px;
+  font-family: 'Jost', sans-serif;
+  font-size: 13px; color: var(--navy);
+  background: var(--cream); outline: none;
+  transition: border-color 0.2s;
+}
+
+.search-wrap input:focus { border-color: var(--gold); }
+.search-wrap::before { content: '🔍'; position: absolute; left: 12px; top: 50%; transform: translateY(-50%); font-size: 12px; }
+
+/* ── FILTERS ─────────────────────────────────── */
+.filters {
+  padding: 12px 20px;
+  background: var(--white);
+  border-bottom: 1px solid var(--mist);
+  display: flex; flex-wrap: wrap; gap: 6px;
+}
+
+.chip {
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 11px; font-weight: 500;
+  cursor: pointer; border: 1.5px solid var(--mist);
+  background: var(--cream); color: var(--slate);
+  transition: all 0.18s; letter-spacing: 0.3px;
+}
+
+.chip:hover { border-color: var(--gold); color: var(--navy); }
+.chip.on { background: var(--navy); border-color: var(--navy); color: var(--gold2); }
+.chip.asia-on { background: var(--asia); border-color: var(--asia); color: #fff; }
+.chip.africa-on { background: var(--africa); border-color: var(--africa); color: #fff; }
+.chip.res-on { background: var(--green); border-color: var(--green); color: #fff; }
+
+/* ── QUICK SELECT ─────────────────────────────── */
+.quick-actions {
+  padding: 10px 20px;
+  border-bottom: 1px solid var(--mist);
+  display: flex; gap: 8px; flex-wrap: wrap;
+  background: var(--cream);
+}
+
+.qbtn {
+  font-size: 11px; font-weight: 500;
+  padding: 5px 10px;
+  border-radius: 4px;
+  cursor: pointer; border: 1px solid var(--mist);
+  background: var(--white); color: var(--slate);
+  transition: all 0.15s;
+}
+
+.qbtn:hover { background: var(--navy); color: var(--gold2); border-color: var(--navy); }
+
+/* ── LIST ─────────────────────────────────────── */
+.embassy-list {
+  flex: 1; overflow-y: auto;
+  padding: 8px 0;
+}
+
+.embassy-list::-webkit-scrollbar { width: 4px; }
+.embassy-list::-webkit-scrollbar-thumb { background: var(--mist); border-radius: 2px; }
+
+.emb-item {
+  display: flex; align-items: flex-start; gap: 12px;
+  padding: 11px 20px;
+  cursor: pointer; transition: background 0.15s;
+  border-bottom: 1px solid rgba(234,229,216,0.6);
+}
+
+.emb-item:hover { background: rgba(201,168,76,0.06); }
+.emb-item.selected { background: rgba(201,168,76,0.1); }
+.emb-item.no-email { opacity: 0.55; }
+
+.emb-check {
+  width: 18px; height: 18px;
+  border: 2px solid var(--mist);
+  border-radius: 4px;
+  flex-shrink: 0; margin-top: 2px;
+  display: flex; align-items: center; justify-content: center;
+  transition: all 0.15s;
+  background: var(--white);
+}
+
+.emb-item.selected .emb-check {
+  background: var(--gold);
+  border-color: var(--gold);
+  color: var(--navy);
+  font-size: 11px;
+}
+
+.emb-data { flex: 1; min-width: 0; }
+
+.emb-pais {
+  font-size: 13px; font-weight: 600;
+  color: var(--navy); margin-bottom: 2px;
+}
+
+.emb-nombre {
+  font-size: 11px; color: var(--slate);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  margin-bottom: 3px;
+}
+
+.emb-tags { display: flex; gap: 4px; flex-wrap: wrap; }
+
+.tag {
+  font-size: 9px; font-weight: 600;
+  padding: 1px 6px; border-radius: 3px;
+  letter-spacing: 0.5px; text-transform: uppercase;
+}
+
+.tag-asia { background: rgba(42,100,150,0.12); color: var(--asia); }
+.tag-africa { background: rgba(139,69,19,0.12); color: var(--africa); }
+.tag-res { background: rgba(45,106,79,0.12); color: var(--green); }
+.tag-con { background: rgba(201,168,76,0.15); color: #8a6a10; }
+.tag-noemail { background: rgba(179,58,58,0.1); color: var(--red); }
+
+.no-results {
+  padding: 40px 20px; text-align: center;
+  color: var(--slate); font-size: 13px; font-style: italic;
+}
+
+/* ── MAIN PANEL ───────────────────────────────── */
+.main-panel {
+  background: var(--cream);
+  display: flex; flex-direction: column;
+  overflow: hidden;
+}
+
+/* ── SECTION TABS ─────────────────────────────── */
+.panel-view { display: none; flex: 1; overflow-y: auto; padding: 28px 32px; }
+.panel-view.active { display: flex; flex-direction: column; gap: 20px; }
+
+/* ── COMPOSE ─────────────────────────────────── */
+.compose-header {
+  display: flex; align-items: center; gap: 16px; flex-wrap: wrap;
+}
+
+.compose-header h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 22px; font-weight: 600; flex: 1;
+}
+
+.card {
+  background: var(--white);
+  border-radius: var(--r);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+
+.card-head {
+  padding: 14px 20px;
+  border-bottom: 1px solid var(--mist);
+  display: flex; align-items: center; gap: 12px;
+}
+
+.card-head h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 15px; font-weight: 600; flex: 1;
+}
+
+.card-body { padding: 20px; }
+
+.form-label {
+  font-size: 10px; font-weight: 600;
+  letter-spacing: 1.5px; text-transform: uppercase;
+  color: var(--slate); display: block; margin-bottom: 6px;
+}
+
+.form-input, .form-textarea, .form-select {
+  width: 100%;
+  padding: 10px 14px;
+  border: 1.5px solid var(--mist);
+  border-radius: var(--r);
+  font-family: 'Jost', sans-serif;
+  font-size: 13px; color: var(--navy);
+  background: var(--cream); outline: none;
+  transition: border-color 0.2s;
+}
+
+.form-input:focus, .form-textarea:focus, .form-select:focus {
+  border-color: var(--gold);
+  background: var(--white);
+}
+
+.form-textarea { min-height: 180px; resize: vertical; line-height: 1.6; }
+.form-group { margin-bottom: 16px; }
+
+.vars-hint {
+  margin-top: 6px; font-size: 11px; color: var(--slate);
+  display: flex; flex-wrap: wrap; gap: 4px; align-items: center;
+}
+
+.var-chip {
+  background: var(--navy); color: var(--gold2);
+  padding: 1px 7px; border-radius: 3px;
+  font-size: 10px; font-family: monospace; cursor: pointer;
+}
+
+.var-chip:hover { background: var(--gold); color: var(--navy); }
+
+/* ── RECIPIENTS BADGE STRIP ─────────────────── */
+.recipients-strip {
+  padding: 12px 20px;
+  display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+}
+
+.r-badge {
+  display: flex; align-items: center; gap: 5px;
+  background: var(--cream); border: 1px solid var(--mist);
+  border-radius: 20px; padding: 3px 10px 3px 6px;
+  font-size: 11px; color: var(--navy);
+}
+
+.r-badge .r-flag { font-size: 14px; }
+.r-remove { cursor: pointer; color: var(--slate); font-size: 13px; margin-left: 2px; }
+.r-remove:hover { color: var(--red); }
+
+.no-recipients {
+  color: var(--slate); font-size: 12px; font-style: italic; padding: 8px 20px;
+}
+
+/* ── TEMPLATE SELECTOR ───────────────────────── */
+.template-row {
+  display: flex; gap: 8px; flex-wrap: wrap;
+  padding: 12px 20px; border-bottom: 1px solid var(--mist);
+}
+
+.tpl-btn {
+  padding: 6px 14px;
+  font-size: 11px; font-weight: 500;
+  border-radius: var(--r);
+  cursor: pointer; border: 1.5px solid var(--mist);
+  background: var(--cream); color: var(--slate);
+  transition: all 0.15s;
+}
+
+.tpl-btn:hover { border-color: var(--gold); color: var(--navy); }
+.tpl-btn.active { background: var(--navy); border-color: var(--navy); color: var(--gold2); }
+
+/* ── ACTION BUTTONS ──────────────────────────── */
+.btn {
+  display: inline-flex; align-items: center; gap: 7px;
+  padding: 10px 20px; border-radius: var(--r);
+  font-family: 'Jost', sans-serif; font-size: 13px; font-weight: 600;
+  cursor: pointer; border: none; transition: all 0.2s;
+  letter-spacing: 0.3px; text-decoration: none;
+}
+
+.btn-gold {
+  background: var(--gold); color: var(--navy);
+  box-shadow: 0 2px 12px rgba(201,168,76,0.3);
+}
+
+.btn-gold:hover {
+  background: var(--gold2);
+  box-shadow: 0 4px 20px rgba(201,168,76,0.45);
+  transform: translateY(-1px);
+}
+
+.btn-navy { background: var(--navy); color: var(--gold2); }
+.btn-navy:hover { background: #1a2d42; transform: translateY(-1px); }
+
+.btn-outline {
+  background: transparent; color: var(--navy);
+  border: 1.5px solid var(--mist);
+}
+
+.btn-outline:hover { border-color: var(--navy); background: var(--navy); color: var(--gold2); }
+.btn-sm { padding: 6px 14px; font-size: 12px; }
+.btn-danger { background: var(--red); color: #fff; }
+
+/* ── PREVIEW VIEW ────────────────────────────── */
+.preview-list { display: flex; flex-direction: column; gap: 12px; }
+
+.preview-card {
+  background: var(--white);
+  border-radius: var(--r);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+  border-left: 4px solid var(--gold);
+  animation: fadeUp 0.3s ease both;
+}
+
+.preview-card.asia-border { border-left-color: var(--asia); }
+.preview-card.africa-border { border-left-color: var(--africa); }
+
+@keyframes fadeUp {
+  from { opacity:0; transform:translateY(8px); }
+  to { opacity:1; transform:translateY(0); }
+}
+
+.preview-head {
+  padding: 12px 16px;
+  background: linear-gradient(to right, rgba(201,168,76,0.05), transparent);
+  display: flex; align-items: center; gap: 10px;
+  border-bottom: 1px solid var(--mist);
+}
+
+.preview-pais { font-weight: 700; font-size: 14px; }
+.preview-email { font-size: 12px; color: var(--slate); margin-left: auto; }
+.preview-body { padding: 14px 16px; font-size: 13px; line-height: 1.7; white-space: pre-wrap; color: var(--navy); }
+.preview-asunto { padding: 8px 16px; background: rgba(201,168,76,0.07); font-size: 11px; color: var(--slate); border-bottom: 1px solid var(--mist); }
+.preview-asunto strong { color: var(--navy); }
+
+/* ── STATS VIEW ──────────────────────────────── */
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 16px;
+}
+
+.stat-card {
+  background: var(--white);
+  border-radius: var(--r);
+  box-shadow: var(--shadow);
+  padding: 20px;
+  border-top: 3px solid var(--gold);
+  transition: transform 0.2s;
+}
+
+.stat-card:hover { transform: translateY(-2px); }
+.stat-card.asia { border-top-color: var(--asia); }
+.stat-card.africa { border-top-color: var(--africa); }
+.stat-card.green { border-top-color: var(--green); }
+
+.stat-n {
+  font-family: 'Playfair Display', serif;
+  font-size: 42px; font-weight: 700;
+  color: var(--navy); line-height: 1;
+}
+
+.stat-l { font-size: 11px; color: var(--slate); margin-top: 4px; text-transform: uppercase; letter-spacing: 0.5px; }
+
+.region-bars { display: flex; flex-direction: column; gap: 10px; }
+
+.r-bar-row { display: flex; align-items: center; gap: 10px; }
+.r-bar-label { width: 100px; font-size: 12px; font-weight: 500; }
+.r-bar-track { flex: 1; height: 6px; background: var(--mist); border-radius: 3px; overflow: hidden; }
+.r-bar-fill { height: 100%; border-radius: 3px; transition: width 0.8s cubic-bezier(.17,.67,.37,1); }
+.r-bar-n { width: 24px; text-align: right; font-size: 12px; color: var(--slate); }
+
+/* ── COPY STRIP ──────────────────────────────── */
+.copy-strip {
+  background: var(--navy);
+  border-radius: var(--r);
+  padding: 14px 16px;
+  display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+}
+
+.copy-strip p { color: var(--gold3); font-size: 12px; font-weight: 500; flex: 1; }
+.email-string { font-size: 11px; color: rgba(201,168,76,0.6); font-family: monospace; word-break: break-all; margin-top: 4px; }
+
+/* ── TOAST ───────────────────────────────────── */
+.toasts {
+  position: fixed; bottom: 24px; right: 24px;
+  z-index: 999; display: flex; flex-direction: column; gap: 8px;
+}
+
+.toast {
+  background: var(--navy); color: var(--gold2);
+  padding: 11px 18px; border-radius: var(--r);
+  font-size: 13px; box-shadow: var(--shadow2);
+  border-left: 4px solid var(--gold);
+  animation: toastIn .3s ease;
+}
+
+@keyframes toastIn { from{opacity:0;transform:translateX(20px)} to{opacity:1;transform:translateX(0)} }
+
+/* ── EMPTY STATE ─────────────────────────────── */
+.empty {
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  padding: 60px 40px; gap: 12px;
+  color: var(--slate); text-align: center;
+}
+
+.empty-icon { font-size: 48px; opacity: 0.35; }
+.empty h3 { font-family: 'Playfair Display', serif; font-size: 20px; color: var(--navy); }
+.empty p { font-size: 13px; max-width: 300px; line-height: 1.6; }
+
+/* ── SCROLLBAR ───────────────────────────────── */
+.panel-view::-webkit-scrollbar { width: 4px; }
+.panel-view::-webkit-scrollbar-thumb { background: var(--mist); border-radius: 2px; }
+
+/* ── DIVIDER ─────────────────────────────────── */
+hr.fancy {
+  border: none; height: 1px;
+  background: linear-gradient(to right, transparent, var(--mist), transparent);
+}
+
+/* ── BOTTOM BAR ──────────────────────────────── */
+.bottom-bar {
+  background: var(--white);
+  border-top: 1px solid var(--mist);
+  padding: 12px 32px;
+  display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
+}
+
+.bottom-bar p { font-size: 12px; color: var(--slate); flex: 1; }
+
+/* ── RESPONSIVE ──────────────────────────────── */
+@media (max-width: 768px) {
+  .app { grid-template-columns: 1fr; }
+  .sidebar { max-height: 45vh; }
+  header { padding: 0 16px; }
+  .panel-view { padding: 16px; }
+}
+</style>
+</head>
+<body>
+
+<!-- ── HEADER ───────────────────────────────── -->
+<header>
+  <div class="logo">
+    <div class="logo-emblem">⚜</div>
+    <div class="logo-text">
+      <h1>Invitaciones Diplomáticas</h1>
+      <p>Asia &amp; África · Argentina · 2026</p>
+    </div>
+  </div>
+  <div class="header-divider"></div>
+  <div class="tabs">
+    <button class="tab active" onclick="setView('compose')">✉ Redactar</button>
+    <button class="tab" onclick="setView('preview')">👁 Vista Previa</button>
+    <button class="tab" onclick="setView('stats')">◈ Estadísticas</button>
+  </div>
+  <div class="header-counter">
+    <div class="counter-dot"></div>
+    <span id="hdr-counter">0 seleccionados</span>
+  </div>
+</header>
+
+<!-- ── APP GRID ──────────────────────────────── -->
+<div class="app">
+
+  <!-- ── SIDEBAR ─────────────────────────────── -->
+  <aside class="sidebar">
+    <div class="sidebar-head">
+      <h2>Embajadas</h2>
+      <div class="search-wrap">
+        <input type="text" id="search" placeholder="Buscar país, embajador, cargo…" oninput="render()">
+      </div>
+    </div>
+
+    <div class="filters">
+      <span class="chip" data-f="region" data-v="ASIA" onclick="toggleChip(this,'asia-on')">🌏 Asia</span>
+      <span class="chip" data-f="region" data-v="ÁFRICA" onclick="toggleChip(this,'africa-on')">🌍 África</span>
+      <span class="chip" data-f="tipo" data-v="Residente" onclick="toggleChip(this,'res-on')">Residentes</span>
+      <span class="chip" data-f="tipo" data-v="Concurrente" onclick="toggleChip(this,'on')">Concurrentes</span>
+      <span class="chip" data-f="email" data-v="yes" onclick="toggleChip(this,'on')">Con email</span>
+    </div>
+
+    <div class="quick-actions">
+      <button class="qbtn" onclick="selectAll()">Sel. todos visibles</button>
+      <button class="qbtn" onclick="selectNone()">Deseleccionar todo</button>
+      <button class="qbtn" onclick="selectByRegion('ASIA')">Todo Asia</button>
+      <button class="qbtn" onclick="selectByRegion('ÁFRICA')">Todo África</button>
+      <button class="qbtn" onclick="selectResidentes()">Solo Residentes</button>
+    </div>
+
+    <div class="embassy-list" id="embassy-list"></div>
+  </aside>
+
+  <!-- ── MAIN PANEL ────────────────────────────── -->
+  <div class="main-panel">
+
+    <!-- COMPOSE VIEW -->
+    <div class="panel-view active" id="view-compose">
+      <div class="compose-header">
+        <h2>Redactar Invitación</h2>
+        <div style="display:flex;gap:8px">
+          <button class="btn btn-outline btn-sm" onclick="clearAll()">Limpiar</button>
+          <button class="btn btn-gold" onclick="generatePreview()">Ver previsualización →</button>
+        </div>
+      </div>
+
+      <!-- DESTINATARIOS -->
+      <div class="card">
+        <div class="card-head">
+          <h3>Destinatarios</h3>
+          <span id="dest-count" style="font-size:12px;color:var(--slate)">0 seleccionados</span>
+        </div>
+        <div id="recipients-area">
+          <div class="no-recipients">Seleccioná embajadas en el panel izquierdo para agregar destinatarios</div>
+        </div>
+      </div>
+
+      <!-- PLANTILLAS -->
+      <div class="card">
+        <div class="card-head"><h3>Plantilla de Email</h3></div>
+        <div class="template-row" id="tpl-row"></div>
+        <div class="card-body">
+          <div class="form-group">
+            <label class="form-label">Asunto</label>
+            <input type="text" class="form-input" id="asunto" placeholder="Ej: Invitación al XIX Congreso Internacional ALADAA 2026">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Cuerpo del mensaje</label>
+            <textarea class="form-textarea" id="cuerpo" placeholder="Escribí el texto de la invitación…"></textarea>
+            <div class="vars-hint">
+              Variables disponibles (clic para insertar):
+              <span class="var-chip" onclick="insertVar('{{saludo}}')">{{saludo}}</span>
+              <span class="var-chip" onclick="insertVar('{{pais}}')">{{pais}}</span>
+              <span class="var-chip" onclick="insertVar('{{embajador}}')">{{embajador}}</span>
+              <span class="var-chip" onclick="insertVar('{{embajada}}')">{{embajada}}</span>
+              <span class="var-chip" onclick="insertVar('{{evento}}')">{{evento}}</span>
+              <span class="var-chip" onclick="insertVar('{{fecha}}')">{{fecha}}</span>
+              <span class="var-chip" onclick="insertVar('{{lugar}}')">{{lugar}}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- CONFIGURACIÓN EVENTO -->
+      <div class="card">
+        <div class="card-head"><h3>Datos del Evento</h3></div>
+        <div class="card-body">
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+            <div class="form-group">
+              <label class="form-label">Nombre del evento</label>
+              <input type="text" class="form-input" id="ev-nombre" placeholder="XIX Congreso ALADAA 2026">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Fecha</label>
+              <input type="text" class="form-input" id="ev-fecha" placeholder="15 de septiembre de 2026">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Lugar</label>
+              <input type="text" class="form-input" id="ev-lugar" placeholder="Salón Azul, H. Cámara de Diputados">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Firma / Organización</label>
+              <input type="text" class="form-input" id="ev-firma" placeholder="Asociación Latinoamericana de Estudios de Asia y África (ALADAA)" value="Asociación Latinoamericana de Estudios de Asia y África (ALADAA)">
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PREVIEW VIEW -->
+    <div class="panel-view" id="view-preview">
+      <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap">
+        <h2 style="font-family:'Playfair Display',serif;font-size:22px;font-weight:600;flex:1">Vista Previa de Emails</h2>
+        <button class="btn btn-outline btn-sm" onclick="copyAllEmails()">📋 Copiar todos los emails</button>
+        <button class="btn btn-navy btn-sm" onclick="openMailto()">📤 Abrir en cliente de correo</button>
+        <button class="btn btn-gold" onclick="exportTXT()">⬇ Exportar lista</button>
+      </div>
+
+      <div id="copy-strip-area"></div>
+      <div class="preview-list" id="preview-list"></div>
+    </div>
+
+    <!-- STATS VIEW -->
+    <div class="panel-view" id="view-stats">
+      <h2 style="font-family:'Playfair Display',serif;font-size:22px;font-weight:600">Estadísticas del Directorio</h2>
+      <div class="stats-grid" id="stats-grid"></div>
+      <div class="card">
+        <div class="card-head"><h3>Distribución por Subregión</h3></div>
+        <div class="card-body">
+          <div class="region-bars" id="region-bars"></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-head"><h3>Directorio Completo</h3></div>
+        <div class="card-body" style="padding:0">
+          <div style="overflow-x:auto">
+            <table style="width:100%;border-collapse:collapse" id="dir-table"></table>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /main-panel -->
+</div><!-- /app -->
+
+<!-- BOTTOM BAR -->
+<div class="bottom-bar">
+  <p id="bottom-info">Directorio de embajadas asiáticas y africanas acreditadas en Argentina · Asociación Latinoamericana de Estudios de Asia y África (ALADAA) · Fuente: Cancillería Argentina, Marzo 2026</p>
+  <button class="btn btn-outline btn-sm" onclick="selectAll()">Seleccionar visibles</button>
+  <button class="btn btn-gold btn-sm" onclick="generatePreview(); setView('preview')">Generar emails →</button>
+</div>
+
+<!-- TOASTS -->
+<div class="toasts" id="toasts"></div>
+
+<script>
+// ─── DATA ─────────────────────────────────────────────────────────────────────
+const EMBAJADAS = [
+  {pais:"Bangladesh",region:"ASIA",subregion:"Asia Meridional",embajada:"No posee representación",embajador:"Cónsul Honorario vacante",email:"",telefono:"",direccion:"",tipo:"Concurrente",web:"",saludo:"Señor/a Representante de Bangladesh"},
+  {pais:"China",region:"ASIA",subregion:"Asia Oriental",embajada:"Embajada de la República Popular China en la República Argentina",embajador:"Wei Wang",email:"info@embajadachina.net.ar",telefono:"+54 11 4547-8100",direccion:"Av. Crisólogo Larralde 5349",tipo:"Residente",web:"http://ar.china-embassy.gov.cn/esp/",saludo:"Su Excelencia, Embajador de la República Popular China"},
+  {pais:"Corea del Sur",region:"ASIA",subregion:"Asia Oriental",embajada:"Embajada de la República de Corea en la República Argentina",embajador:"Yongsoo LEE",email:"argentina@mofa.go.kr",telefono:"+54 11 4802-8865",direccion:"Av. del Libertador 2395",tipo:"Residente",web:"https://www.mofa.go.kr/ar-es/index.do",saludo:"Su Excelencia, Embajador de la República de Corea"},
+  {pais:"Filipinas",region:"ASIA",subregion:"Sudeste Asiático",embajada:"Embajada de la República de Filipinas en la República Argentina",embajador:"Grace T. CRUZ-FABELLA",email:"buenosaires.pe@dfa.gov.ph",telefono:"+54 11 4788-6210",direccion:"11 de Septiembre de 1888 n°1011",tipo:"Residente",web:"https://buenosairespe.dfa.gov.ph",saludo:"Su Excelencia, Embajadora de la República de Filipinas"},
+  {pais:"India",region:"ASIA",subregion:"Asia Meridional",embajada:"Embajada de la República de la India en la República Argentina",embajador:"Ajaneesh KUMAR",email:"frontdesk.buenos@mea.gov.in",telefono:"+54 11 4393-4001",direccion:"Av. Eduardo Madero 942, Piso 19",tipo:"Residente",web:"https://www.indembarg.gov.in",saludo:"Su Excelencia, Embajador de la República de la India"},
+  {pais:"Indonesia",region:"ASIA",subregion:"Sudeste Asiático",embajada:"Embajada de la República de Indonesia en la República Argentina",embajador:"SULAIMAN SYARIF",email:"buenosaires.kbri@kemlu.go.id",telefono:"+54 11 4807-2211",direccion:"Mariscal Ramón Castilla 2901",tipo:"Residente",web:"https://kemlu.go.id/buenosaires",saludo:"Su Excelencia, Embajador de la República de Indonesia"},
+  {pais:"Japón",region:"ASIA",subregion:"Asia Oriental",embajada:"Embajada del Japón en la República Argentina",embajador:"Yoshitaka HOSHINO",email:"taishikan@bn.mofa.go.jp",telefono:"+54 11 4318-8200",direccion:"Bouchard 547, Piso 17",tipo:"Residente",web:"https://www.ar.emb-japan.go.jp",saludo:"Su Excelencia, Embajador del Japón"},
+  {pais:"Malasia",region:"ASIA",subregion:"Sudeste Asiático",embajada:"Embajada de Malasia en la República Argentina",embajador:"Idham Zuhri bin MOHAMED YUNUS",email:"mwbuenosaires@kln.gov.my",telefono:"+54 11 4796-8900",direccion:"Villanueva 1040",tipo:"Residente",web:"https://www.kln.gov.my/perwakilan/buenosaires",saludo:"Su Excelencia, Embajador de Malasia"},
+  {pais:"Pakistán",region:"ASIA",subregion:"Asia Meridional",embajada:"Embajada de la República Islámica de Pakistán en la República Argentina",embajador:"Hassan Afzal KHAN",email:"parepbuenosaires@mofa.gov.pk",telefono:"+54 11 4775-1294",direccion:"Olleros 2143",tipo:"Residente",web:"https://www.mofa.gov.pk/buenos-aires",saludo:"Su Excelencia, Embajador de la República Islámica de Pakistán"},
+  {pais:"Singapur",region:"ASIA",subregion:"Sudeste Asiático",embajada:"Consulado General Honorario de Singapur",embajador:"",email:"",telefono:"+54 11 5353-5850",direccion:"Miñones 2177",tipo:"Concurrente",web:"",saludo:"Señor/a Representante de Singapur"},
+  {pais:"Sri Lanka",region:"ASIA",subregion:"Asia Meridional",embajada:"No posee representación",embajador:"Cónsul Honorario vacante",email:"",telefono:"",direccion:"",tipo:"Concurrente",web:"",saludo:"Señor/a Representante de Sri Lanka"},
+  {pais:"Tailandia",region:"ASIA",subregion:"Sudeste Asiático",embajada:"Embajada Real de Tailandia en la República Argentina",embajador:"Krit Tankanarat",email:"thaiembassy.bua@mfa.go.th",telefono:"+54 11 4783-6412",direccion:"Vuelta de Obligado 1947, Piso 12",tipo:"Residente",web:"https://buenos-aires.thaiembassy.org/en/index",saludo:"Su Excelencia, Embajador Real de Tailandia"},
+  {pais:"Vietnam",region:"ASIA",subregion:"Sudeste Asiático",embajada:"Embajada de la República Socialista de Vietnam en la República Argentina",embajador:"Minh Nguyet NGO",email:"vnemb.ar@mofa.gov.vn",telefono:"+54 11 4783-1802",direccion:"11 de Septiembre de 1888 n°1442",tipo:"Residente",web:"https://vnembassy-buenosaires.mofa.gov.vn",saludo:"Su Excelencia, Embajadora de la República Socialista de Vietnam"},
+  {pais:"Angola",region:"ÁFRICA",subregion:"África Occidental",embajada:"Embajada de la República de Angola en la República Argentina",embajador:"Azevedo Xavier FRANCISCO",email:"embaixada.argentina@mirex.gov.ao",telefono:"+54 11 4896-0470",direccion:"Virrey Loreto 2477",tipo:"Residente",web:"",saludo:"Su Excelencia, Embajador de la República de Angola"},
+  {pais:"Argelia",region:"ÁFRICA",subregion:"África del Norte",embajada:"Embajada de la República Argelina Democrática y Popular en la República Argentina",embajador:"Lotfi SEBOUAI",email:"embajadaargelia02@gmail.com",telefono:"+54 11 4806-0123",direccion:"Montevideo 1889",tipo:"Residente",web:"https://www.embbuenosaires.mfa.gov.dz/",saludo:"Su Excelencia, Embajador de la República Argelina Democrática y Popular"},
+  {pais:"Cabo Verde",region:"ÁFRICA",subregion:"África Occidental",embajada:"Consulado Honorario de Cabo Verde en la República Argentina",embajador:"Adalberto Vicente DÍAS",email:"",telefono:"+54 11 15 6193-7361",direccion:"Bernardo de Irigoyen 146, Piso 1°",tipo:"Concurrente",web:"",saludo:"Señor/a Cónsul Honorario de Cabo Verde"},
+  {pais:"Camerún",region:"ÁFRICA",subregion:"África Occidental",embajada:"Consulado Honorario de Camerún en la República Argentina",embajador:"Cónsul Honorario vacante",email:"",telefono:"",direccion:"",tipo:"Concurrente",web:"",saludo:"Señor/a Representante de Camerún"},
+  {pais:"Congo",region:"ÁFRICA",subregion:"África Central",embajada:"Embajada de la República del Congo en la República Argentina",embajador:"Daniel Marius CIBANGU KASONGA MUBABINGE",email:"rdcbuenos@hotmail.com",telefono:"+54 11 4804-2228",direccion:"Olleros 2067",tipo:"Concurrente",web:"",saludo:"Su Excelencia, Embajador de la República del Congo"},
+  {pais:"Egipto",region:"ÁFRICA",subregion:"África del Norte",embajada:"Embajada de la República Árabe de Egipto en la República Argentina",embajador:"Yasser Mahmoud ABED",email:"embegipto_argentina@yahoo.com",telefono:"+54 11 4553-3311",direccion:"Virrey del Pino 3140",tipo:"Residente",web:"",saludo:"Su Excelencia, Embajador de la República Árabe de Egipto"},
+  {pais:"Liberia",region:"ÁFRICA",subregion:"África Occidental",embajada:"Consulado General de Liberia en la República Argentina",embajador:"Gerardo Fabián BERNSTEIN",email:"congenlb@gmail.com",telefono:"+54 11 4403-8559",direccion:"Av. Del Libertador 6430, Piso 7",tipo:"Residente",web:"",saludo:"Señor/a Cónsul General de Liberia"},
+  {pais:"Libia",region:"ÁFRICA",subregion:"África del Norte",embajada:"Embajada de Libia en la República Argentina",embajador:"Faisal A B ABOHMAIRA",email:"embajada@embajadadelibia.com.ar",telefono:"+54 11 4553-4669",direccion:"Virrey del Pino 3432",tipo:"Residente",web:"",saludo:"Su Excelencia, Embajador de Libia"},
+  {pais:"Marruecos",region:"ÁFRICA",subregion:"África del Norte",embajada:"Embajada del Reino de Marruecos en la República Argentina",embajador:"Fares YASSIR",email:"ambassade.buenosaires@maec.gov.ma",telefono:"+54 11 4802-2000",direccion:"Castex 3461",tipo:"Residente",web:"",saludo:"Su Excelencia, Embajador del Reino de Marruecos"},
+  {pais:"Mozambique",region:"ÁFRICA",subregion:"África Oriental",embajada:"Consulado Honorario de Mozambique en la República Argentina",embajador:"Omar EVEQUOZ",email:"",telefono:"+54 11 4503-9414",direccion:"Salvador María del Carril 3815",tipo:"Concurrente",web:"",saludo:"Señor/a Cónsul Honorario de Mozambique"},
+  {pais:"Nigeria",region:"ÁFRICA",subregion:"África Occidental",embajada:"Embajada de la República Federal de Nigeria en la República Argentina",embajador:"Malah Kabaju Yusuf",email:"nigeria.buenos-aires@foreignaffairs.gov.ng",telefono:"+54 11 4799-6805",direccion:"Juez Estrada 2746",tipo:"Residente",web:"",saludo:"Su Excelencia, Encargado de Negocios de la República Federal de Nigeria"},
+  {pais:"Sudáfrica",region:"ÁFRICA",subregion:"África Austral",embajada:"Embajada de la República de Sudáfrica en la República Argentina",embajador:"Phuti Annie KGANO",email:"consular.argentina@dirco.gov.za",telefono:"+54 11 4317-2900",direccion:"Marcelo T. de Alvear 590, Piso 8",tipo:"Residente",web:"https://www.embajadasudafrica.org.ar",saludo:"Su Excelencia, Embajadora de la República de Sudáfrica"},
+  {pais:"Túnez",region:"ÁFRICA",subregion:"África del Norte",embajada:"Embajada de la República Tunecina en la República Argentina",embajador:"Naji HAMDI",email:"embajadatunez.ar@gmail.com",telefono:"+54 11 4544-2618",direccion:"Ciudad de la Paz 3086/88",tipo:"Residente",web:"",saludo:"Su Excelencia, Encargado de Negocios de la República Tunecina"},
+  {pais:"Uganda",region:"ÁFRICA",subregion:"África Oriental",embajada:"Consulado Honorario de Uganda en la República Argentina",embajador:"Antonio Enrique SEGURA",email:"ugandaconsulbue@yahoo.com",telefono:"",direccion:"Maipú 1232, Piso 8",tipo:"Concurrente",web:"",saludo:"Señor/a Cónsul Honorario de Uganda"},
+];
+
+// ─── TEMPLATES ───────────────────────────────────────────────────────────────
+const TEMPLATES = [
+  {
+    nombre: "Invitación General",
+    asunto: "Invitación — {{evento}} | ALADAA",
+    cuerpo: `{{saludo}}:
+
+Me dirijo a Usted en nombre de la Asociación Latinoamericana de Estudios de Asia y África (ALADAA) para hacerle llegar una cordial invitación al siguiente evento:
+
+Evento: {{evento}}
+Fecha: {{fecha}}
+Lugar: {{lugar}}
+
+Esperamos contar con su distinguida presencia.
+
+Sin otro particular, saludo a Usted con las consideraciones más distinguidas.
+
+{{firma}}`
+  },
+  {
+    nombre: "Congreso ALADAA",
+    asunto: "Invitación — XIX Congreso Internacional ALADAA 2026 | Buenos Aires",
+    cuerpo: `{{saludo}}:
+
+Tengo el agrado de dirigirme a Usted en representación de la Asociación Latinoamericana de Estudios de Asia y África (ALADAA), para extenderle una cordial invitación al:
+
+XIX CONGRESO INTERNACIONAL DE ALADAA
+«Pasado y Presente de Asia y África»
+
+Fecha: {{fecha}}
+Lugar: {{lugar}}, Buenos Aires, Argentina
+
+Este encuentro académico, de carácter bienal, reúne a especialistas de toda América Latina y el mundo, y constituye un espacio privilegiado para el diálogo entre la academia y la diplomacia.
+
+Tenemos la certeza de que su participación enriquecerá significativamente este intercambio.
+
+Sin otro particular, saludo a Usted muy atentamente.
+
+{{firma}}`
+  },
+  {
+    nombre: "Recepción Protocolar",
+    asunto: "Invitación a Recepción Protocolar — {{evento}}",
+    cuerpo: `{{saludo}}:
+
+La Asociación Latinoamericana de Estudios de Asia y África (ALADAA) tiene el honor de invitar a Usted a la recepción protocolar:
+
+«{{evento}}»
+
+Fecha y hora: {{fecha}}
+Lugar: {{lugar}}
+
+Se ruega confirmar asistencia.
+
+Con los más distinguidos saludos,
+
+{{firma}}`
+  },
+];
+
+// ─── STATE ───────────────────────────────────────────────────────────────────
+let selected = new Set();
+let activeFilters = {};
+let currentView = 'compose';
+
+// ─── FILTER & SEARCH ─────────────────────────────────────────────────────────
+function getVisible() {
+  const q = document.getElementById('search').value.toLowerCase();
+  return EMBAJADAS.filter(e => {
+    if (q && ![e.pais, e.embajador, e.embajada, e.subregion].some(s => s.toLowerCase().includes(q))) return false;
+    for (const [k, v] of Object.entries(activeFilters)) {
+      if (k === 'email' && !e.email) return false;
+      if (k === 'region' && e.region !== v) return false;
+      if (k === 'tipo' && e.tipo !== v) return false;
+    }
+    return true;
+  });
+}
+
+// ─── RENDER SIDEBAR ───────────────────────────────────────────────────────────
+function render() {
+  const visible = getVisible();
+  const list = document.getElementById('embassy-list');
+  if (!visible.length) {
+    list.innerHTML = '<div class="no-results">No se encontraron embajadas</div>';
+    updateCounter();
+    return;
+  }
+  list.innerHTML = visible.map((e, i) => {
+    const sel = selected.has(e.pais);
+    const noEmail = !e.email;
+    return `<div class="emb-item ${sel ? 'selected' : ''} ${noEmail ? 'no-email' : ''}"
+              onclick="toggleSelect('${e.pais}')">
+      <div class="emb-check">${sel ? '✓' : ''}</div>
+      <div class="emb-data">
+        <div class="emb-pais">${flag(e.pais)} ${e.pais}</div>
+        <div class="emb-nombre">${e.embajador || e.embajada}</div>
+        <div class="emb-tags">
+          <span class="tag ${e.region === 'ASIA' ? 'tag-asia' : 'tag-africa'}">${e.region}</span>
+          <span class="tag ${e.tipo === 'Residente' ? 'tag-res' : 'tag-con'}">${e.tipo}</span>
+          ${noEmail ? '<span class="tag tag-noemail">sin email</span>' : ''}
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+  updateCounter();
+}
+
+// ─── SELECTION ────────────────────────────────────────────────────────────────
+function toggleSelect(pais) {
+  if (selected.has(pais)) selected.delete(pais);
+  else selected.add(pais);
+  render(); updateRecipients();
+}
+
+function selectAll() {
+  getVisible().forEach(e => selected.add(e.pais));
+  render(); updateRecipients();
+  toast(`${selected.size} embajadas seleccionadas`);
+}
+
+function selectNone() {
+  selected.clear(); render(); updateRecipients();
+}
+
+function selectByRegion(r) {
+  EMBAJADAS.filter(e => e.region === r).forEach(e => selected.add(e.pais));
+  render(); updateRecipients();
+  toast(`Embajadas de ${r} seleccionadas`);
+}
+
+function selectResidentes() {
+  EMBAJADAS.filter(e => e.tipo === 'Residente').forEach(e => selected.add(e.pais));
+  render(); updateRecipients();
+  toast('Embajadas residentes seleccionadas');
+}
+
+function updateCounter() {
+  const n = selected.size;
+  document.getElementById('hdr-counter').textContent = `${n} seleccionado${n !== 1 ? 's' : ''}`;
+  document.getElementById('dest-count').textContent = `${n} seleccionado${n !== 1 ? 's' : ''}`;
+}
+
+// ─── RECIPIENTS AREA ──────────────────────────────────────────────────────────
+function updateRecipients() {
+  const area = document.getElementById('recipients-area');
+  const sels = EMBAJADAS.filter(e => selected.has(e.pais));
+  if (!sels.length) {
+    area.innerHTML = '<div class="no-recipients">Seleccioná embajadas en el panel izquierdo para agregar destinatarios</div>';
+    return;
+  }
+  area.innerHTML = `<div class="recipients-strip">
+    ${sels.map(e => `
+      <div class="r-badge">
+        <span class="r-flag">${flag(e.pais)}</span>
+        <span>${e.pais}</span>
+        ${e.email ? '' : ' <span style="color:var(--red);font-size:9px">sin email</span>'}
+        <span class="r-remove" onclick="toggleSelect('${e.pais}')">✕</span>
+      </div>`).join('')}
+  </div>`;
+  updateCounter();
+}
+
+// ─── CHIPS / FILTERS ──────────────────────────────────────────────────────────
+function toggleChip(el, activeClass) {
+  const f = el.dataset.f, v = el.dataset.v;
+  if (activeFilters[f] === v) {
+    delete activeFilters[f];
+    el.className = 'chip';
+  } else {
+    // deactivate same-group chips
+    document.querySelectorAll(`.chip[data-f="${f}"]`).forEach(c => c.className = 'chip');
+    activeFilters[f] = v;
+    el.className = `chip ${activeClass}`;
+  }
+  render();
+}
+
+// ─── TEMPLATES ────────────────────────────────────────────────────────────────
+function initTemplates() {
+  const row = document.getElementById('tpl-row');
+  row.innerHTML = TEMPLATES.map((t, i) => `
+    <button class="tpl-btn ${i === 0 ? 'active' : ''}" onclick="loadTemplate(${i}, this)">${t.nombre}</button>
+  `).join('') + `<button class="tpl-btn" onclick="clearTemplate(this)">+ En blanco</button>`;
+  loadTemplate(0, row.querySelector('.tpl-btn'));
+}
+
+function loadTemplate(i, btn) {
+  document.querySelectorAll('.tpl-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  const t = TEMPLATES[i];
+  document.getElementById('asunto').value = t.asunto;
+  document.getElementById('cuerpo').value = t.cuerpo;
+}
+
+function clearTemplate(btn) {
+  document.querySelectorAll('.tpl-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById('asunto').value = '';
+  document.getElementById('cuerpo').value = '';
+}
+
+// ─── VARIABLE INSERTION ───────────────────────────────────────────────────────
+function insertVar(v) {
+  const ta = document.getElementById('cuerpo');
+  const s = ta.selectionStart, e = ta.selectionEnd;
+  ta.value = ta.value.slice(0, s) + v + ta.value.slice(e);
+  ta.selectionStart = ta.selectionEnd = s + v.length;
+  ta.focus();
+}
+
+// ─── MAIL GENERATION ─────────────────────────────────────────────────────────
+function interpolate(tpl, emb) {
+  const ev = document.getElementById('ev-nombre').value || '{{evento}}';
+  const fe = document.getElementById('ev-fecha').value || '{{fecha}}';
+  const lu = document.getElementById('ev-lugar').value || '{{lugar}}';
+  const fi = document.getElementById('ev-firma').value || '{{firma}}';
+  return tpl
+    .replace(/{{saludo}}/g, emb.saludo)
+    .replace(/{{pais}}/g, emb.pais)
+    .replace(/{{embajador}}/g, emb.embajador || 'Señor/a Representante')
+    .replace(/{{embajada}}/g, emb.embajada)
+    .replace(/{{evento}}/g, ev)
+    .replace(/{{fecha}}/g, fe)
+    .replace(/{{lugar}}/g, lu)
+    .replace(/{{firma}}/g, fi);
+}
+
+function generatePreview() {
+  const sels = EMBAJADAS.filter(e => selected.has(e.pais));
+  if (!sels.length) { toast('Seleccioná al menos una embajada primero'); return; }
+
+  const asunto = document.getElementById('asunto').value || '(sin asunto)';
+  const cuerpo = document.getElementById('cuerpo').value || '(sin contenido)';
+  const withEmail = sels.filter(e => e.email);
+  const withoutEmail = sels.filter(e => !e.email);
+
+  // Copy strip
+  const emails = withEmail.map(e => e.email).join('; ');
+  let stripHtml = '';
+  if (withEmail.length) {
+    stripHtml = `<div class="copy-strip">
+      <div style="flex:1">
+        <p>📋 ${withEmail.length} emails listos · ${withoutEmail.length} sin dirección registrada</p>
+        <div class="email-string">${emails}</div>
+      </div>
+      <button class="btn btn-outline btn-sm" style="color:var(--gold2);border-color:rgba(201,168,76,0.4)" onclick="copyAllEmails()">Copiar emails</button>
+    </div>`;
+  }
+  document.getElementById('copy-strip-area').innerHTML = stripHtml;
+
+  // Preview cards
+  const cards = sels.map((e, i) => {
+    const asuntoP = interpolate(asunto, e);
+    const cuerpoP = interpolate(cuerpo, e);
+    const border = e.region === 'ASIA' ? 'asia-border' : 'africa-border';
+    const delay = `animation-delay:${i * 0.04}s`;
+    return `<div class="preview-card ${border}" style="${delay}">
+      <div class="preview-head">
+        <span style="font-size:20px">${flag(e.pais)}</span>
+        <div>
+          <div class="preview-pais">${e.pais}</div>
+          <div style="font-size:11px;color:var(--slate)">${e.embajador || '—'} · ${e.tipo}</div>
+        </div>
+        <div style="margin-left:auto;text-align:right">
+          ${e.email
+            ? `<a href="mailto:${e.email}?subject=${encodeURIComponent(asuntoP)}&body=${encodeURIComponent(cuerpoP)}"
+                class="btn btn-gold btn-sm" style="font-size:11px">Abrir en correo ↗</a>`
+            : `<span style="font-size:11px;color:var(--red);font-style:italic">Sin email registrado</span>`}
+        </div>
+      </div>
+      <div class="preview-asunto"><strong>Asunto:</strong> ${asuntoP}</div>
+      <div class="preview-body">${cuerpoP}</div>
+    </div>`;
+  }).join('');
+
+  document.getElementById('preview-list').innerHTML = cards || '<div class="empty"><div class="empty-icon">✉</div><h3>Sin previsualización</h3><p>Redactá el mensaje en la pestaña Redactar</p></div>';
+
+  setView('preview');
+}
+
+// ─── COPY / EXPORT ────────────────────────────────────────────────────────────
+function copyAllEmails() {
+  const sels = EMBAJADAS.filter(e => selected.has(e.pais) && e.email);
+  if (!sels.length) { toast('No hay emails disponibles en la selección actual'); return; }
+  const txt = sels.map(e => e.email).join('; ');
+  navigator.clipboard.writeText(txt).then(() => toast(`✓ ${sels.length} emails copiados al portapapeles`));
+}
+
+function openMailto() {
+  const sels = EMBAJADAS.filter(e => selected.has(e.pais) && e.email);
+  if (!sels.length) { toast('No hay emails disponibles'); return; }
+  const asunto = document.getElementById('asunto').value;
+  const first = sels[0];
+  const cuerpo = interpolate(document.getElementById('cuerpo').value, first);
+  const bcc = sels.slice(1).map(e => e.email).join(',');
+  const url = `mailto:${first.email}?bcc=${encodeURIComponent(bcc)}&subject=${encodeURIComponent(interpolate(asunto, first))}&body=${encodeURIComponent(cuerpo)}`;
+  window.open(url);
+}
+
+function exportTXT() {
+  const sels = EMBAJADAS.filter(e => selected.has(e.pais));
+  if (!sels.length) { toast('Seleccioná destinatarios primero'); return; }
+  const asunto = document.getElementById('asunto').value || '(sin asunto)';
+  const cuerpo = document.getElementById('cuerpo').value || '';
+
+  let out = `LISTA DE INVITADOS — ${new Date().toLocaleDateString('es-AR')}\n`;
+  out += `Total: ${sels.length} | Con email: ${sels.filter(e=>e.email).length}\n`;
+  out += '═'.repeat(60) + '\n\n';
+
+  sels.forEach(e => {
+    out += `PAÍS: ${e.pais}\n`;
+    out += `EMBAJADOR/A: ${e.embajador || '—'}\n`;
+    out += `EMBAJADA: ${e.embajada}\n`;
+    out += `EMAIL: ${e.email || 'No disponible'}\n`;
+    out += `TELÉFONO: ${e.telefono || '—'}\n`;
+    out += `REGIÓN: ${e.region} · ${e.subregion}\n`;
+    out += `TIPO: ${e.tipo}\n`;
+    if (cuerpo) {
+      out += '\n--- MENSAJE PERSONALIZADO ---\n';
+      out += `ASUNTO: ${interpolate(asunto, e)}\n\n`;
+      out += interpolate(cuerpo, e);
+    }
+    out += '\n' + '─'.repeat(60) + '\n\n';
+  });
+
+  const blob = new Blob([out], {type: 'text/plain;charset=utf-8'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `invitados_diplomaticos_${Date.now()}.txt`;
+  a.click();
+  toast('Lista exportada');
+}
+
+function clearAll() {
+  selected.clear();
+  document.getElementById('search').value = '';
+  document.getElementById('asunto').value = '';
+  document.getElementById('cuerpo').value = '';
+  activeFilters = {};
+  document.querySelectorAll('.chip').forEach(c => c.className = 'chip');
+  render(); updateRecipients();
+  initTemplates();
+  toast('Todo limpiado');
+}
+
+// ─── STATS VIEW ────────────────────────────────────────────────────────────────
+function renderStats() {
+  const total = EMBAJADAS.length;
+  const asia = EMBAJADAS.filter(e => e.region === 'ASIA').length;
+  const africa = EMBAJADAS.filter(e => e.region === 'ÁFRICA').length;
+  const res = EMBAJADAS.filter(e => e.tipo === 'Residente').length;
+  const conEmail = EMBAJADAS.filter(e => e.email).length;
+
+  document.getElementById('stats-grid').innerHTML = `
+    <div class="stat-card"><div class="stat-n">${total}</div><div class="stat-l">Total embajadas</div></div>
+    <div class="stat-card asia"><div class="stat-n">${asia}</div><div class="stat-l">Asia</div></div>
+    <div class="stat-card africa"><div class="stat-n">${africa}</div><div class="stat-l">África</div></div>
+    <div class="stat-card green"><div class="stat-n">${res}</div><div class="stat-l">Residentes</div></div>
+    <div class="stat-card"><div class="stat-n">${conEmail}</div><div class="stat-l">Con email</div></div>
+    <div class="stat-card"><div class="stat-n">${total - conEmail}</div><div class="stat-l">Sin email</div></div>
+  `;
+
+  // subregion bars
+  const subs = {};
+  EMBAJADAS.forEach(e => subs[e.subregion] = (subs[e.subregion] || 0) + 1);
+  const maxN = Math.max(...Object.values(subs));
+  const colors = {'Asia Oriental':'#2a6496','Sudeste Asiático':'#3a7fc1','Asia Meridional':'#4a9fd0','África del Norte':'#8b4513','África Occidental':'#a0522d','África Central':'#b8860b','África Oriental':'#cd853f','África Austral':'#d2691e'};
+  document.getElementById('region-bars').innerHTML = Object.entries(subs).sort((a,b)=>b[1]-a[1]).map(([k,v]) => `
+    <div class="r-bar-row">
+      <div class="r-bar-label">${k}</div>
+      <div class="r-bar-track"><div class="r-bar-fill" style="width:${(v/maxN*100).toFixed(0)}%;background:${colors[k]||'var(--gold)'}"></div></div>
+      <div class="r-bar-n">${v}</div>
+    </div>`).join('');
+
+  // Directory table
+  const th = s => `<th style="padding:8px 12px;font-size:10px;text-transform:uppercase;letter-spacing:1px;color:var(--slate);text-align:left;border-bottom:2px solid var(--mist);background:var(--cream)">${s}</th>`;
+  const td = (s, extra='') => `<td style="padding:9px 12px;font-size:12px;border-bottom:1px solid var(--mist);vertical-align:top${extra}">${s||'—'}</td>`;
+  const rows = EMBAJADAS.map(e => `<tr style="transition:background .15s" onmouseover="this.style.background='rgba(201,168,76,0.05)'" onmouseout="this.style.background=''">
+    ${td(`<strong>${flag(e.pais)} ${e.pais}</strong>`)}
+    ${td(`<span style="font-size:10px;background:${e.region==='ASIA'?'rgba(42,100,150,0.12)':'rgba(139,69,19,0.12)'};color:${e.region==='ASIA'?'var(--asia)':'var(--africa)'};padding:2px 6px;border-radius:3px">${e.region}</span>`)}
+    ${td(e.subregion)}
+    ${td(`<span style="font-size:10px;background:${e.tipo==='Residente'?'rgba(45,106,79,0.12)':'rgba(201,168,76,0.15)'};color:${e.tipo==='Residente'?'var(--green)':'#8a6a10'};padding:2px 6px;border-radius:3px">${e.tipo}</span>`)}
+    ${td(e.embajador || '<em style="color:var(--slate)">No designado</em>')}
+    ${td(e.email ? `<a href="mailto:${e.email}" style="color:var(--asia);font-size:11px">${e.email}</a>` : '<span style="color:var(--red);font-size:11px">No disponible</span>')}
+    ${td(e.telefono,'','')}
+    <td style="padding:9px 12px;border-bottom:1px solid var(--mist)">
+      <button class="btn btn-gold btn-sm" style="font-size:10px;padding:3px 8px" onclick="toggleSelect('${e.pais}');setView('compose')">
+        ${selected.has(e.pais) ? '✓ Seleccionada' : '+ Seleccionar'}
+      </button>
+    </td>
+  </tr>`).join('');
+  document.getElementById('dir-table').innerHTML = `<thead><tr>${th('País')}${th('Región')}${th('Subregión')}${th('Tipo')}${th('Embajador/a')}${th('Email')}${th('Teléfono')}${th('')}</tr></thead><tbody>${rows}</tbody>`;
+}
+
+// ─── VIEW SWITCHING ───────────────────────────────────────────────────────────
+function setView(v) {
+  currentView = v;
+  document.querySelectorAll('.panel-view').forEach(el => el.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(el => el.classList.remove('active'));
+  document.getElementById('view-' + v).classList.add('active');
+  document.querySelectorAll('.tab').forEach(el => {
+    if (el.getAttribute('onclick')?.includes(v)) el.classList.add('active');
+  });
+  if (v === 'stats') renderStats();
+}
+
+// ─── FLAG HELPER ─────────────────────────────────────────────────────────────
+const FLAGS = {
+  China:'🇨🇳',Japón:'🇯🇵','Corea del Sur':'🇰🇷',Filipinas:'🇵🇭',Indonesia:'🇮🇩',
+  Malasia:'🇲🇾',Tailandia:'🇹🇭',Vietnam:'🇻🇳',India:'🇮🇳',Pakistán:'🇵🇰',
+  Bangladesh:'🇧🇩','Sri Lanka':'🇱🇰',Singapur:'🇸🇬',Argelia:'🇩🇿',Egipto:'🇪🇬',
+  Marruecos:'🇲🇦',Túnez:'🇹🇳',Libia:'🇱🇾',Nigeria:'🇳🇬',Angola:'🇦🇴',
+  'Cabo Verde':'🇨🇻',Camerún:'🇨🇲',Mozambique:'🇲🇿',Uganda:'🇺🇬',Congo:'🇨🇬',
+  Sudáfrica:'🇿🇦',Liberia:'🇱🇷',
+};
+function flag(p) { return FLAGS[p] || '🏛'; }
+
+// ─── TOAST ────────────────────────────────────────────────────────────────────
+function toast(msg) {
+  const el = document.createElement('div');
+  el.className = 'toast'; el.textContent = msg;
+  document.getElementById('toasts').appendChild(el);
+  setTimeout(() => el.remove(), 3200);
+}
+
+// ─── INIT ────────────────────────────────────────────────────────────────────
+initTemplates();
+render();
+</script>
+</body>
+</html>
